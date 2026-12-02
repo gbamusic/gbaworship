@@ -182,5 +182,19 @@ $("lb").addEventListener("touchend", e => { if (sx === null) return; const d = e
 render();
 })();
 </script>
+     <script data-goatcounter="https://gbaworship.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+     <script>
+document.addEventListener("click", function (e) {
+  var a = e.target.closest("a[href]");
+  if (!a || !window.goatcounter) return;
+  var u = new URL(a.href, location.href);
+  var arquivo = u.pathname.split("/").pop();
+  var ehDownload = a.hasAttribute("download") || /\.(jpe?g|png|webp|zip|svg|pdf)$/i.test(arquivo);
+  var destino = ehDownload ? "download-" + arquivo
+    : u.hostname === location.hostname ? "clique-" + (arquivo.replace(".html", "") || "inicio")
+    : "clique-" + u.hostname.replace(/^www\./, "");
+  window.goatcounter.count({ path: destino, title: a.getAttribute("aria-label") || a.textContent.trim().slice(0, 60) || arquivo, event: true });
+});
+</script>
 </body>
 </html>
