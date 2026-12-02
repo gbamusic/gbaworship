@@ -615,5 +615,17 @@ btn.addEventListener("click", async () => {
 document.addEventListener("visibilitychange", () => { if (document.hidden && playing) btn.click(); });
 })();
 </script>
+  <script data-goatcounter="https://gbaworship.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+document.addEventListener("click", function (e) {
+  var a = e.target.closest("a[href]");
+  if (!a || !window.goatcounter) return;
+  var u = new URL(a.href, location.href);
+  var destino = u.hostname === location.hostname
+    ? (u.pathname.split("/").pop().replace(".html", "") || "inicio")
+    : u.hostname.replace(/^www\./, "").replace("wa.me", "whatsapp").replace("api.whatsapp.com", "whatsapp");
+  window.goatcounter.count({ path: "clique-" + destino, title: a.getAttribute("aria-label") || a.textContent.trim().slice(0, 60), event: true });
+});
+</script>
 </body>
 </html>
